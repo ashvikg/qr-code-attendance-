@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QR Scan</title>
+<script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body style="background:#020617;color:white;text-align:center;">
+
+<h3>Scan QR Attendance</h3>
+<div id="reader" style="width:300px;margin:auto;"></div>
+<p id="status"></p>
+
+<script>
+function onScanSuccess(decodedText){
+fetch("/scan_api",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({session:decodedText})
+})
+.then(res=>res.text())
+.then(data=>document.getElementById("status").innerText=data);
+}
+new Html5QrcodeScanner("reader",{fps:10,qrbox:200}).render(onScanSuccess);
+</script>
+
+</body>
+</html>
